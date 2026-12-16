@@ -6,6 +6,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from import_wiki import read_review_evidence
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "build" / "review.html"
@@ -35,7 +37,7 @@ def local_link(path, label):
     return link(label, quote(Path(os.path.relpath(path, OUTPUT.parent)).as_posix()))
 
 
-def render_review(path, review, original, photos):
+def render_review(path, review, original, photos, wiki_evidence):
     anchor = original["anchors"][review["original"]]
     installment = original["installments"][anchor["installment"]]
     work = original["works"][installment["work"]]
@@ -43,12 +45,19 @@ def render_review(path, review, original, photos):
     script_link = local_link(script_path, "Open script file")
     script = escape(script_path.read_text(encoding="utf-8"))
 
+    episode = wiki_evidence.get(installment["id"])
+    wiki_source = ""
+    if episode:
+        revision_link = link(f'Wiki revision {episode["revision_id"]}', episode["permalink"])
+        wiki_source = f'<p>Local wiki export · {revision_link} · {escape(episode["revised_at"][:10])}</p>'
+
     cast_items = []
     for credit in original["credits"]:
         if credit["installment"] == installment["id"] and credit["character"] in anchor["characters"]:
             actor = original["performers"][credit["performer"]]
             character = original["characters"][credit["character"]]["name"]
-            cast_items.append(f'<li>{link(actor["name"], actor["wiki"])} as {escape(character)}</li>')
+            confirmed = " · Matched in export" if episode and (actor["name"], character) in episode["credits"] else ""
+            cast_items.append(f'<li>{link(actor["name"], actor["wiki"])} as {escape(character)}{confirmed}</li>')
 
     decisions = []
     for decision in review["decisions"]:
@@ -82,6 +91,7 @@ def render_review(path, review, original, photos):
             <h4>{escape(anchor["label"])}</h4>
             <p>{escape(anchor["summary"])}</p>
             <p>{escape(anchor["locator"])} {link("Source episode", anchor["source"])}</p>
+            {wiki_source}
             <h4>Original cast</h4><ul>{''.join(cast_items)}</ul>
             <h4>Wiki photos</h4><ul>{''.join(photo_items)}</ul>
           </section>
@@ -99,6 +109,7 @@ def render_review(path, review, original, photos):
 
 def main():
     original = read_json(ROOT / "original" / "lineage.json")
+    wiki_metadata, wiki_evidence = read_review_evidence(original)
     for key in ("works", "performers", "characters", "installments", "anchors"):
         original[key] = index(original[key], key)
     photos = index(read_json(ROOT / "media" / "wiki-photos.json")["photos"], "photo")
@@ -130,7 +141,15 @@ def main():
         f'<li>{link(work["title"], work["source"])} · {escape(work["relationship"])}</li>'
         for work in original["works"].values()
     )
-    body = "".join(render_review(item["path"], item, original, photos) for item in reviews.values())
+    body = "".join(
+        render_review(item["path"], item, original, photos, wiki_evidence) for item in reviews.values()
+    )
+    wiki_status = ""
+    if wiki_metadata:
+        scope = "Selected pages" if wiki_metadata["scope"] == "selected-pages" else "Bulk snapshot"
+        report = OUTPUT.parent / "wiki-coverage.md"
+        coverage_link = f' · {local_link(report, "Coverage report")}' if report.is_file() else ""
+        wiki_status = f'<p>Local wiki export · {scope} · {len(wiki_evidence)} episodes matched{coverage_link}</p>'
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(f"""<!doctype html>
 <html lang="en">
@@ -154,6 +173,7 @@ def main():
 <main>
   <h1>Breaking Bad Alternate Universe</h1>
   <nav aria-label="Scene reviews">{navigation}</nav>
+  {wiki_status}
   <details><summary>Franchise works ({len(original['works'])} cataloged)</summary><ul>{works}</ul></details>
   {body}
 </main>
