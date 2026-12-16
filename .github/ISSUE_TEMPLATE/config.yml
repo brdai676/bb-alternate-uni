@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the 62-Episode Template Board
+    url: https://github.com/brdy777/bb-alternate-uni/blob/main/episodes/README.md
+    about: Pick any Breaking Bad episode (S01E01–S05E16) and click Edit to drop ideas straight in!
+  - name: Open the Master Casting Board
+    url: https://github.com/brdy777/bb-alternate-uni/blob/main/lore/casting-board.md
+    about: View all 37+ recasted characters and add your own actor picks directly.
+  - name: Read the 60-Second Writers' Guide
+    url: https://github.com/brdy777/bb-alternate-uni/blob/main/CONTRIBUTING.md
+    about: No Git commands needed — learn how to riff, write sessions, and pitch lore.

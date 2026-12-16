@@ -1,0 +1,29 @@
+name: Propose AU Lore or Canon Decision
+description: Pitch an Alternate Universe world rule or call a writers' room vote on a big parody fork
+title: "[Decision / Lore] "
+labels: ["lore", "decision"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - World Lore / AU Rule
+        - Major Story / Structure Choice
+        - Casting Lock / Variant Rule
+        - Running Gag Arc
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The Idea & Competing Options
+      description: Lay out the pitch and any alternative versions we should keep alive.
+      placeholder: "Option A: ... \nOption B: ..."
+    validations:
+      required: true
+  - type: input
+    id: episodes
+    attributes:
+      label: Episodes Affected
+      placeholder: "e.g., S05E09–S05E16"

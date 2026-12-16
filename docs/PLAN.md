@@ -1,40 +1,67 @@
-# Repository plan
+# Repository Plan
 
-## 1. Map the screen works and their chronology
+## Core Goal
 
-Start with *Breaking Bad*, *Better Call Saul*, and *El Camino*. Build an episode and film ledger in release order, then add story order at the scene level. Flashbacks, time jumps, and overlapping events make a single chronological sort by episode misleading. Keep a source and a certainty level for any story date. Record earlier and later scenes with links when the relative order is known and the date is uncertain.
+Turn this repository into a **simple, Git-backed writers' room user space** for creating the *Breaking Bad* Alternate Universe parody from rough brainstorming all the way to locked final scripts:
 
-Add minisodes, in-universe extras, adaptations, animation, aftershows, and tie-ins to the same work inventory. Record the relationship to the core works and the evidence for any continuity claim. Start discovery with the [wiki timeline](https://breakingbad.fandom.com/wiki/Timeline), [wiki work index](https://breakingbad.fandom.com/wiki/Breaking_Bad_Wiki), and [AMC's franchise coverage](https://www.amc.com/blogs/amc-premiere-date-el-camino-breaking-bad-marathon--1004392). An episode is ready for detailed review once its source, release slot, and scene anchors are recorded. Capture timecodes against a named edition when available.
+1. **Backbone first:** Start from an easy-to-browse 62-episode template of *Breaking Bad* (`S01E01`–`S05E16`) so every writer knows what happens in each episode, who knows what, and which recast characters appear.
+2. **Riff wide before locking:** Let multiple contributors freely drop raw riffs, alternate castings, running gags, and wild lore ideas into conflict-free Markdown files without learning complicated Git workflows or building custom server software.
+3. **Fill in all the gaps:** Gradually connect episode-to-episode setups and payoffs, resolve open gap checklists, graduate major forks through a plain-Markdown `decisions/` log, and keep funny runner-up ideas alive as `alternate` cuts.
+4. **Draft & lock:** Write Fountain-format scenes (`parody/scripts/`) alongside the original beats and review continuity across the entire run.
 
-## 2. Build the complete original-cast census
+See [**docs/COLLABORATION-PLAN.md**](COLLABORATION-PLAN.md) for the complete multi-user Git-as-backend workflow and rollout plan.
 
-Audit each main-series episode, each *Better Call Saul* episode, and the film against screen credits or distributor credits where available. Give each performer, character, work, and appearance its own identifier. A credit joins a performer to a role in a specific installment. Track guest roles, voice roles, reused footage, doubles when credited, and multiple performers for one character. Record uncredited claims with their evidence and review status.
+---
 
-Compare the credit ledger with the [wiki's franchise cast category](https://breakingbad.fandom.com/wiki/Category:Cast_Members) and the [series cast category](https://breakingbad.fandom.com/wiki/Category:Breaking_Bad_Cast). Reconcile wiki-only entries, credits without identified performers, aliases, and any duplicate pages. A complete credit census requires a reviewed row for every in-scope installment and an explained status for each discrepancy. Publish coverage counts by work and installment, even during partial population.
+## Track A · Creative Writers' Room (Primary Workflow)
 
-## 3. Inventory the cast photos available on Breaking Bad Wiki
+### 1. 62-Episode *Breaking Bad* Template (`episodes/`)
+- Every episode (`S01E01`–`S05E16`) lives in its own Markdown sheet under `episodes/s01/`–`episodes/s05/`, pre-populated with:
+  - Original screen order, character knowledge state, and continuity guardrails (from `original/continuity.json`).
+  - Clickable earlier-setup and follow-through links across all 5 seasons.
+  - Credited recast characters appearing in that episode alongside their current AU actor options.
+  - Act-by-act rough planning slots (`Teaser`, `Act I`–`Act IV`), active running gags, explicit `- [ ]` gap checklists, and an append-only Writers' Scratchpad.
+- Each episode tracks its own stage: `template` → `riffing` → `outlined` → `drafting` → `locked`.
 
-For every performer, inspect their actor page, each character page and gallery, character-image subcategories, episode stills and promotional images. Include credited cast in group photographs and distinguish actor portraits, character stills, behind-the-scenes photos, and publicity images. Store one row per wiki file, with the files linked to any known performers, characters, episodes, and discovery pages. Count thumbnail variants once. Mark a file with an uncertain depicted person accordingly. Keep a dated source-sweep ledger that records the pages checked, pagination, inaccessible items, unresolved identities, and whether the pass completed.
+### 2. Riffing & Writing Sessions (`sessions/`)
+- Every brainstorm, chat dump, or co-writing session gets a brand-new dated file (`sessions/YYYY-MM-DD-topic.md`) so multiple writers never run into merge conflicts.
+- Keepers graduate from `sessions/` into `episodes/`, `lore/`, or `decisions/`.
 
-Save the file-page URL and filename even when the reuse status is unknown. Record creator, credit line, licence or permission evidence, and review date as they become available. Store photo copies in the ignored `media/local/` folder only when the intended use is supported by the file's permission or licence. A public-facing copy or embed has its own reuse decision. Fandom describes its image uploads and file-specific attribution separately from its wiki-text licensing. [Fandom's image reuse guidance](https://support.fandom.com/hc/en-us/articles/360035075654-I-want-to-reuse-text-or-images-from-a-Fandom-wiki)
+### 3. Shared AU Lore, Casting Board & Running Gags (`lore/`)
+- [`lore/bible.md`](../lore/bible.md) — Core premise and tone rules (play the absurd straight; don't delete funny rejected ideas; keep the plot engine turning).
+- [`lore/casting-board.md`](../lore/casting-board.md) — All 37+ recasted characters with attribution preserved for every contributor (Ged, Bradymac, AI, and future writers) plus an open wildcard section.
+- [`lore/running-gags.md`](../lore/running-gags.md) — Recurring bits and props tracked from setup → escalation → payoff across episodes.
+- [`lore/world-rules.md`](../lore/world-rules.md) — Alternate Albuquerque faction rules, universe boundaries, and *Better Call Saul* / *El Camino* Phase 2 hooks.
 
-Start with the [character image index](https://breakingbad.fandom.com/wiki/Category:Character_images), [official episode photos](https://breakingbad.fandom.com/wiki/Category:Episode_official_photos), and [promotional images](https://breakingbad.fandom.com/wiki/Category:Promotional_images). For the initial inventory, search indexing exposed category listings while direct automated access to Fandom wiki pages was blocked. Treat discoverability and verified file contents as separate fields. Measure coverage against a dated set of accessible wiki pages and list any gaps.
+### 4. Parody & Canon Decisions (`decisions/`)
+- One plain-Markdown file per major creative fork (`001-walt-jr-dual-casting.md`, `002-garage-finale.md`, etc.) with transparent lifecycle statuses: `riffing` → `proposed` → `locked` (or `alternate`).
+- Every decision records options on the table, why it's funny, downstream episode impact, and room sign-off.
 
-## 4. Write and review the parody alongside the source
+### 5. Scripts & Side-by-Side Scene Reviews (`parody/`)
+- Plain-text `.fountain` scripts under `parody/scripts/` with inline `[[casting notes]]` for swaps and variants.
+- Side-by-side comparison records under `parody/reviews/` rendered alongside original scenes in `build/review.html`.
 
-For each rewritten sequence, put the original scene description and its citation on the left and the original parody draft on the right. Track whether a beat is kept, changed, moved, added, or dropped. Use stable decision identifiers for any consequential story choice, cast variant, joke, or running gag. Give each decision a rationale, status, continuity check, and source. Once approved, record who approved it and when. Keep rejected variants and link replacements when a choice changes.
+### 6. Static Writers' Room Hub & Auto-Publishing (`tools/` + `.github/`)
+- `python tools/review.py` validates all writers' room files and builds a self-contained static Writers' Room Hub (`build/index.html`) alongside `build/review.html` and `build/continuity.html` using only Python's standard library.
+- GitHub Actions automatically validates PRs and deploys the live Writers' Room Hub to GitHub Pages on every push to `main`.
+- GitHub Issue Forms (`.github/ISSUE_TEMPLATE/`) and pre-filled GitHub editor links in the Hub let anyone pitch gags, recasts, sessions, or decisions with zero Git CLI knowledge.
 
-Track each recurring gag's setup, repetitions, escalation, and payoff across script files. A single casting plan can span several scenes and involve deliberate swaps, so track the performer per appearance and list anything that should carry over, such as props or ongoing relationships. A scene review closes after its choices are recorded, linked decisions are resolved or explicitly deferred, and later scenes affected by the change have been checked. The starter editor keeps those checks in the review records while the script remains plain text.
+---
 
-## 5. Expand the working environment in passes
+## Track B · Offline Reference & Research Support (Optional / As Needed)
 
-1. **Starter slice.** Review the garage finale concept and the Walt Jr. switch. Confirm the comparison layout and fields work with real material.
-2. **Episode and credits ledger.** Finish the core work inventory and verify the first full season against credits before widening the census in batches. Add one episode file at a time once the catalog outgrows a single index.
-3. **Photo coverage.** Work performer by performer with a dated sweep, then reconcile episode and promo galleries for photos missed by actor pages. Track totals for discovered, file-verified, licensed for the intended use, and files with gaps.
-4. **Script and continuity pass.** Break each draft into stable scene anchors as full episodes take shape. Add a cross-script search and report for repeated jokes, dangling setups, casting variants, and dropped original consequences once enough records exist to justify it.
+These archival tools remain available in the repository whenever writers want deeper canon fact-checking, without ever blocking creative writing:
 
-## Architecture decision
+1. **Offline Wiki Snapshot (`tools/import_wiki.py`, `tools/wiki_index.py`, `tools/ingest_catalog.py`):** Import an English Breaking Bad Wiki XML archive into ignored `wiki/local/` to build searchable cast credits (`build/wiki-index.html`) and a full entity/beat continuity graph (`build/catalog.html`).
+2. **Expanded Franchise Works (`original/lineage.json`):** Track *Better Call Saul*, *El Camino*, minisodes, and tie-ins when the room is ready to expand beyond the 62 core *Breaking Bad* episodes.
+3. **Cast Photo & Licensing Reference (`media/wiki-photos.json`):** Record verified file URLs, attribution, and reuse status separately before embedding or publishing any wiki imagery.
 
-**Status:** Proposed and implemented for the starter slice.
+---
 
-Store reviewable facts and decisions in JSON, scripts in plain text, and generated views outside version control. A shared spreadsheet would make the roster easy to filter, while pairing it with scripts and evidence would require additional synchronization. A database and live editor make sense when multi-user editing or query volume justifies them. The local HTML viewer reads the same files Git diffs, runs from disk, and takes a single build command.
+## Architecture Decision
+
+**Status:** Implemented and active.
+
+- **Git is the backend:** All human-edited creative work lives in clean, small, conflict-resistant **Markdown** and **Fountain** files (`episodes/`, `sessions/`, `lore/`, `decisions/`, `parody/scripts/`). Structured canon metadata stays in `original/`.
+- **Zero custom servers or databases:** Generated HTML views (`build/`) stay out of version control and rebuild automatically via a single zero-dependency Python command locally or in GitHub Actions → GitHub Pages.
+- **Scale only when earned:** Stick to GitHub Web + Issue Forms + Static Hub now; add optional zero-server editors (Obsidian, `github.dev`, or `.pages.yml` for Pages CMS) only if non-technical writers want an extra visual layer.

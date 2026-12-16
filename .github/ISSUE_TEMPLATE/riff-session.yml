@@ -1,0 +1,24 @@
+name: Drop Raw Writing Session Notes
+description: Paste rough brainstorm notes, chat logs, or voice-note transcripts from a riffing session
+title: "[Session] "
+labels: ["session", "riff"]
+body:
+  - type: input
+    id: writers
+    attributes:
+      label: Who was in the room?
+      placeholder: "e.g., Ged, Bradymac"
+    validations:
+      required: true
+  - type: input
+    id: episodes
+    attributes:
+      label: Episodes or topics riffed on
+      placeholder: "e.g., Season 2 arc, Jane & Donald Margolis"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Raw Riff Notes (No Filter!)
+      description: Paste bullets, jokes, half-baked lines, or links — someone can slot the keepers into episodes/ and lore/ later.
+    validations:
+      required: true

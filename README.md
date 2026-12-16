@@ -1,50 +1,88 @@
-# Breaking Bad Alternate Universe
+# Breaking Bad Alternate Universe · Writers' Room
 
-Start with the [repository plan](docs/PLAN.md) and the [casting conversation notes](breaking-bad-alternate-universe.md).
+A collaborative, **Git-backed writers' room user space** for building the *Breaking Bad* Alternate Universe parody — starting from a complete 62-episode *Breaking Bad* backbone template, riffing wild recasts, running gags, and AU lore, filling every gap, and locking final Fountain scripts.
 
-From the repository root, run:
+**No custom servers. No databases. No complicated Git workflows.** Everything lives as plain Markdown and Fountain files you can edit straight in your browser.
 
-```powershell
-python tools/review.py
-Start-Process .\build\review.html
+---
+
+## Jump Right In (Quick Actions)
+
+- 🎬 **[Browse all 62 Breaking Bad Episode Templates (`episodes/`)](episodes/README.md)** — Pick any episode (`S01E01`–`S05E16`) and click **✏️ Edit** to slot in parody beats or scratchpad riffs!
+- 🎭 **[Edit the Master Casting Board (`lore/casting-board.md`)](lore/casting-board.md)** — All 37+ recasted characters (Ged, Bradymac, AI, + room for your picks).
+- 😂 **[Track Running Gags & Props (`lore/running-gags.md`)](lore/running-gags.md)** — Walt Jr. Cavill/Momoa swap, Verne Troyer garage finale, Kuby's fake magic wand, Seagal's mumbling Gomez, Nicolas Cage's Hector bell, and more.
+- 📓 **[Start a New Riffing Session (`sessions/`)](sessions/README.md)** — One new file per brainstorm = zero merge conflicts! ([Create a new session file directly on GitHub](https://github.com/brdy777/bb-alternate-uni/new/main/sessions?filename=2026-12-16-new-riff-session.md))
+- ⚖️ **[Vote on Open Parody Decisions (`decisions/`)](decisions/README.md)** — Track major canon choices (`riffing` → `proposed` → `locked` or `alternate`).
+- 📝 **[Read & Write Fountain Scripts (`parody/`)](parody/README.md)** — Draft scenes right alongside the original *Breaking Bad* beats.
+- 💡 **[Pitch Without Touching Files (GitHub Forms)](https://github.com/brdy777/bb-alternate-uni/issues/new/choose)** — Submit a gag, recast, lore idea, or raw session log via a 3-box web form!
+
+---
+
+## How the Writing Process Works
+
+```
+1. Breaking Bad Template (62 episodes)  →  episodes/s01/ … episodes/s05/
+2. Raw Riffing & Brainstorm Sessions    →  sessions/YYYY-MM-DD-topic.md
+3. Shared AU Lore, Casting & Gags       →  lore/
+4. Parody & Canon Decisions             →  decisions/
+5. Gap-Filling & Final Fountain Scripts →  parody/scripts/
 ```
 
-The page opens from disk. Rebuild it after editing the catalog, a review, or a script.
+- **Start messy:** Drop unfiltered jokes in [`sessions/`](sessions/README.md) or any episode's **Writers' Scratchpad** — nothing is locked early!
+- **Slot into the template:** Every episode sheet shows the original *Breaking Bad* screen order, who knows what, continuity guardrails, connected earlier/later episodes, and **which recast characters appear in that episode**.
+- **Never lose a funny variant:** When the room locks a canon pick in [`decisions/`](decisions/README.md), competing actors or endings stay preserved as `alternate` cuts.
+- **New here?** Read the 60-second [**CONTRIBUTING.md**](CONTRIBUTING.md) guide, the [**Master Plan**](docs/PLAN.md), and the [**Multi-User Collaboration Plan**](docs/COLLABORATION-PLAN.md).
 
-| Path | What to edit |
+---
+
+## Repository Map
+
+| Path | What lives here |
 | --- | --- |
-| [original/lineage.json](original/lineage.json) | Works, episode and scene anchors, original performers, and evidence links |
-| [parody/reviews](parody/reviews) | One review per scene or linked sequence, including proposed choices and follow-up decisions |
-| [parody/scripts](parody/scripts) | Original scripts in Fountain-style plain text |
-| [media/wiki-photos.json](media/wiki-photos.json) | Wiki discovery sources and file-level photo records |
-| [tools/review.py](tools/review.py) | Local validation and side-by-side review generator |
-| [tools/import_wiki.py](tools/import_wiki.py) | Offline MediaWiki XML import and coverage reporting |
-| [tools/wiki_index.py](tools/wiki_index.py) | Searchable local episode and cast index built by the review generator |
+| [`episodes/`](episodes/README.md) | All 62 *Breaking Bad* episode templates (`S01E01`–`S05E16`) ready for Act-by-Act riffing & gap-filling |
+| [`sessions/`](sessions/README.md) | Append-only riffing & writing session logs (one new file per session so collaborators never clash) |
+| [`lore/`](lore/README.md) | Show Bible (`bible.md`), Master Casting Board (`casting-board.md`), Running Gags (`running-gags.md`), and World Rules (`world-rules.md`) |
+| [`decisions/`](decisions/README.md) | Plain-Markdown canon decisions (`riffing` → `proposed` → `locked` / `alternate`) |
+| [`parody/`](parody/README.md) | Fountain screenplay drafts (`scripts/`) and side-by-side scene review records (`reviews/`) |
+| [`breaking-bad-alternate-universe.md`](breaking-bad-alternate-universe.md) | Original genesis notes from Ged & Bradymac's first casting brainstorm |
+| [`docs/`](docs/PLAN.md) | [Repository Plan](docs/PLAN.md) and [Multi-User Collaboration Plan](docs/COLLABORATION-PLAN.md) |
+| [`original/`](original/continuity.json) | Source canon backbone (`continuity.json` for all 62 episodes + `lineage.json`) |
+| [`tools/`](tools/review.py) | Zero-dependency Python builder for the static Writers' Room Hub & optional offline wiki tools |
 
-The starter review uses the garage confrontation and the Walt Jr. actor-switch gag. The catalog currently covers three example performers and three photo listings. The plan defines how to measure the full census.
+---
 
-## Add an offline wiki reference
+## Interactive Writers' Room Hub (Static Site — Local & GitHub Pages)
 
-Save the English [Breaking Bad Wiki XML export](https://breakingbad.fandom.com/wiki/Special:Export) under the ignored `wiki/local/` folder. For a bulk `.7z` file from [Wiki Statistics](https://breakingbad.fandom.com/wiki/Special:Statistics), extract the XML there first.
+The repo includes a zero-backend static web hub (`build/index.html`) with a 62-episode progress board, character-filtered episode browser, casting room, gag tracker, Fountain script reader, and built-in **New Riff Session / Decision composers** that open pre-filled directly on GitHub!
+
+### Build & Open Locally
+
+From the repository root (Python 3.10+, standard library only):
 
 ```powershell
-python tools/import_wiki.py wiki/local/breakingbad-episode-export.xml --scope selected-pages
 python tools/review.py
+Start-Process .\build\index.html
 ```
 
-For a full current-pages archive, pass its extracted XML path and use `--scope bulk-snapshot`. Each successful import replaces the local SQLite snapshot. The coverage report is written to `build/wiki-coverage.md`. It includes namespace counts, literal category and file references, episode matches, and exact cast matches from the episode Credits sections. A missing exact match calls for manual review. The side-by-side page links each matched episode to its imported revision and marks any curated cast rows found in that revision.
+This validates all 62 episode templates, decisions, reviews, and scripts, and builds:
+- `build/index.html` — Full **Writers' Room Hub**
+- `build/review.html` — Side-by-side scene reviews
+- `build/continuity.html` — 62-episode continuity map
 
-Git ignores the XML, archives, and SQLite database under `wiki/local/` and the generated views under `build/`. The review still builds from the curated catalog in a fresh checkout.
+### Auto-Published Live Site (GitHub Pages)
 
-### Archived English wiki
+[`.github/workflows/writers-room.yml`](.github/workflows/writers-room.yml) validates every PR and automatically publishes the live Writers' Room Hub to GitHub Pages whenever anyone commits to `main`. To activate it once on GitHub: open **Settings → Pages → Source: GitHub Actions**.
 
-The [January 23, 2026 Internet Archive snapshot](https://archive.org/details/wiki-breakingbad.fandom.com-20260123) includes a compressed revision history and separate title and media inventories. Extract the history XML into `wiki/local/`. For Zstandard readers that enforce a memory limit, allow a large decoding window for this archive.
+---
+
+## Optional: Offline Breaking Bad Wiki Reference
+
+The Writers' Room builds cleanly from committed files alone. If you also want the deep offline wiki cast/beat search (`build/wiki-index.html` and `build/catalog.html`), place an English [Breaking Bad Wiki XML export](https://breakingbad.fandom.com/wiki/Special:Export) or the [January 23, 2026 Internet Archive snapshot](https://archive.org/details/wiki-breakingbad.fandom.com-20260123) inside the gitignored `wiki/local/` folder:
 
 ```powershell
 python tools/import_wiki.py wiki/local/breakingbad.fandom.com-20260123-history.xml --scope bulk-snapshot
+python tools/ingest_catalog.py
 python tools/review.py
 ```
 
-The importer keeps the latest revision of each page in the supplied XML. It accepts repeated records with identical page data and rejects conflicting duplicates. Rebuilding from an older snapshot can select earlier revisions than a recent page export. Keep each input file to reproduce either view.
-
-Open `build/wiki-index.html` to search by actor, role, episode title or season and episode number. The index recognizes the two series' episode infoboxes and the film title. It extracts explicit actor and role links in Credits sections. Review unusual casting, multiple roles and unlinked names against the linked revisions.
+Git ignores `wiki/local/`, `media/local/`, and `build/`.

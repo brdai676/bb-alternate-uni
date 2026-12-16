@@ -1,0 +1,27 @@
+name: Suggest a Recast or Character Riff
+description: Pitch an alternate actor for an existing or uncast Breaking Bad character
+title: "[Recast] "
+labels: ["casting", "riff"]
+body:
+  - type: input
+    id: character
+    attributes:
+      label: Breaking Bad Character
+      placeholder: "e.g., Holly White, Don Eladio, Marie Schrader"
+    validations:
+      required: true
+  - type: input
+    id: actor
+    attributes:
+      label: Proposed Actor (or Character Persona)
+      placeholder: "e.g., Danny DeVito as the Penguin, Tim Robinson"
+    validations:
+      required: true
+  - type: textarea
+    id: angle
+    attributes:
+      label: Comedy Angle / Signature Scene
+      description: How does this actor warp their scenes or relationships?
+      placeholder: "e.g., Imagine them in S02E08 when..."
+    validations:
+      required: true

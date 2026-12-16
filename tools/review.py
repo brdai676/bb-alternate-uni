@@ -6,12 +6,15 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from build_room import build_writers_room, detect_repo_url
 from import_wiki import read_review_evidence
 from wiki_index import build_index
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "build" / "review.html"
+USE_GITHUB_LINKS = os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
+REPO_URL, REPO_BRANCH = detect_repo_url()
 
 
 def read_json(path):
@@ -35,6 +38,9 @@ def link(label, url):
 def local_link(path, label):
     if not path.is_relative_to(ROOT) or not path.is_file():
         raise ValueError(f"Missing or out-of-repository link: {path}")
+    if USE_GITHUB_LINKS and not path.is_relative_to(OUTPUT.parent):
+        rel = quote(path.relative_to(ROOT).as_posix())
+        return link(label, f"{REPO_URL}/blob/{REPO_BRANCH}/{rel}")
     return link(label, quote(Path(os.path.relpath(path, OUTPUT.parent)).as_posix()))
 
 
@@ -56,6 +62,7 @@ def build_continuity():
         links = [link("Wiki evidence", f'https://breakingbad.fandom.com/wiki/Special:PermanentLink/{entry["revision_id"]}')]
         if catalog:
             links.append(link("Episode and beats", "catalog.html#" + key))
+        links.append(link("Episode sheet in Writers' Room", "index.html#episode/" + key))
         for label, related in (("Earlier setups", previous[key]), ("Follow through", entry["follow_up"])):
             if related:
                 links.append(f'<p><b>{label}</b> · ' + " · ".join(map(jump, related)) + "</p>")
@@ -80,7 +87,7 @@ a {{ color: #b5e6af; }} article {{ border-top: 1px solid #626e64; margin-top: 2r
 article:target h2 {{ color: #ffd688; }}
 </style>
 <main>
-<a href="review.html">Scene reviews</a>
+<a href="index.html">Writers' Room Hub</a> · <a href="review.html">Scene reviews</a>
 <h1>Breaking Bad · Continuity guide</h1>
 <p>Editorial working notes for all 62 episodes. The links trace consequences in viewing order.
 Check scene timing and interpretations against the episodes before locking a script.</p>
@@ -210,6 +217,7 @@ def main():
         wiki_status = f'<p>Local wiki export · {scope} · {len(wiki_evidence)} curated episodes matched{coverage_link} · {directory_link}</p>'
     OUTPUT.parent.mkdir(exist_ok=True)
     continuity = local_link(build_continuity(), "Continuity guide")
+    hub = local_link(build_writers_room(), "Writers' Room Hub")
     OUTPUT.write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -231,7 +239,7 @@ def main():
 </style>
 <main>
   <h1>Breaking Bad Alternate Universe</h1>
-  <nav aria-label="Scene reviews">{navigation} · {continuity}</nav>
+  <nav aria-label="Scene reviews">{hub} · {navigation} · {continuity}</nav>
   {wiki_status}
   <details><summary>Franchise works ({len(original['works'])} cataloged)</summary><ul>{works}</ul></details>
   {body}

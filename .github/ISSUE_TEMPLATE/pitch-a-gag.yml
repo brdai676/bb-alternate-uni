@@ -1,0 +1,39 @@
+name: Pitch a Gag or Episode Riff
+description: Drop a rough joke, scene idea, or parody beat for any Breaking Bad episode (no Git needed!)
+title: "[Riff] "
+labels: ["riff", "episode-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No formatting rules and no Git commands required — just drop your rough idea below so the writers' room can riff on it and slot it into the right episode!
+  - type: input
+    id: episode
+    attributes:
+      label: Episode(s) touched
+      description: Which Breaking Bad episode(s) does this hit? (Leave blank if it's a general/multi-episode gag.)
+      placeholder: "e.g., S01E03, S04E11, or General"
+  - type: input
+    id: characters
+    attributes:
+      label: Character(s) & Recast Actor(s)
+      placeholder: "e.g., Patrick Kuby (Rupert Grint), Ted Beneke (Alan Partridge)"
+  - type: textarea
+    id: pitch
+    attributes:
+      label: The Gag / Rough Scene Idea
+      description: Give us the unfiltered pitch, dialogue line, or beat!
+      placeholder: "What happens? Why is it funny? Does it set up or pay off another episode?"
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: What kind of idea is this?
+      options:
+        - Episode scene / beat riff
+        - Running gag across multiple episodes
+        - Gap-filler / continuity fix
+        - Wildcard alternate cut idea
+    validations:
+      required: true
