@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from import_wiki import read_review_evidence
+from wiki_index import build_index
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,58 @@ def local_link(path, label):
     if not path.is_relative_to(ROOT) or not path.is_file():
         raise ValueError(f"Missing or out-of-repository link: {path}")
     return link(label, quote(Path(os.path.relpath(path, OUTPUT.parent)).as_posix()))
+
+
+def build_continuity():
+    guide = read_json(ROOT / "original" / "continuity.json")
+    catalog = (OUTPUT.parent / "catalog.html").is_file()
+    previous = {key: [] for key in guide}
+    for key, entry in guide.items():
+        for later in entry["follow_up"]:
+            if later <= key:
+                raise ValueError(f"Expected a later installment for {key}: {later}")
+            previous[later].append(key)
+
+    def jump(key):
+        return link(key[3:].upper() + " " + guide[key]["title"], "#" + key)
+
+    sections = []
+    for key, entry in guide.items():
+        links = [link("Wiki evidence", f'https://breakingbad.fandom.com/wiki/Special:PermanentLink/{entry["revision_id"]}')]
+        if catalog:
+            links.append(link("Episode and beats", "catalog.html#" + key))
+        for label, related in (("Earlier setups", previous[key]), ("Follow through", entry["follow_up"])):
+            if related:
+                links.append(f'<p><b>{label}</b> · ' + " · ".join(map(jump, related)) + "</p>")
+        sections.append(f"""
+        <article id="{escape(key)}">
+          <h2>{escape(key[3:].upper())} · {escape(entry["title"])}</h2>
+          <p>{escape(entry["screen_order"])}</p>
+          <p><strong>Who knows what</strong> · {escape(entry["knowledge"])}</p>
+          <p><strong>Parody check</strong> · {escape(entry["continuity"])}</p>
+          {' '.join(links)}
+        </article>""")
+    navigation = " · ".join(jump(key) for key in guide if key.endswith("e01"))
+    path = OUTPUT.parent / "continuity.html"
+    path.write_text(f"""<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking Bad · Continuity guide</title>
+<style>
+body {{ max-width: 50rem; margin: 2rem auto; padding: 0 1rem; background: #141715;
+        color: #f1f0e8; font: 1rem/1.6 system-ui, sans-serif; }}
+a {{ color: #b5e6af; }} article {{ border-top: 1px solid #626e64; margin-top: 2rem; }}
+article:target h2 {{ color: #ffd688; }}
+</style>
+<main>
+<a href="review.html">Scene reviews</a>
+<h1>Breaking Bad · Continuity guide</h1>
+<p>Editorial working notes for all 62 episodes. The links trace consequences in viewing order.
+Check scene timing and interpretations against the episodes before locking a script.</p>
+<nav>{navigation}</nav>
+{''.join(sections)}
+</main></html>""", encoding="utf-8")
+    return path
 
 
 def render_review(path, review, original, photos, wiki_evidence):
@@ -146,11 +199,17 @@ def main():
     )
     wiki_status = ""
     if wiki_metadata:
+        directory = build_index()
+        directory_link = local_link(directory, "Search episodes and cast")
+        catalog = OUTPUT.parent / "catalog.html"
+        if catalog.is_file():
+            directory_link += " · " + local_link(catalog, "Explore the writers’ catalog")
         scope = "Selected pages" if wiki_metadata["scope"] == "selected-pages" else "Bulk snapshot"
         report = OUTPUT.parent / "wiki-coverage.md"
         coverage_link = f' · {local_link(report, "Coverage report")}' if report.is_file() else ""
-        wiki_status = f'<p>Local wiki export · {scope} · {len(wiki_evidence)} episodes matched{coverage_link}</p>'
+        wiki_status = f'<p>Local wiki export · {scope} · {len(wiki_evidence)} curated episodes matched{coverage_link} · {directory_link}</p>'
     OUTPUT.parent.mkdir(exist_ok=True)
+    continuity = local_link(build_continuity(), "Continuity guide")
     OUTPUT.write_text(f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -172,7 +231,7 @@ def main():
 </style>
 <main>
   <h1>Breaking Bad Alternate Universe</h1>
-  <nav aria-label="Scene reviews">{navigation}</nav>
+  <nav aria-label="Scene reviews">{navigation} · {continuity}</nav>
   {wiki_status}
   <details><summary>Franchise works ({len(original['works'])} cataloged)</summary><ul>{works}</ul></details>
   {body}

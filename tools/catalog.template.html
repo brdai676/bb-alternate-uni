@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuity catalog</title>
+<style>
+  :root {color-scheme:dark; font:16px/1.5 system-ui,sans-serif; background:#131914; color:#f6f3eb}
+  body {max-width:86rem;margin:auto;padding:1.4rem}
+  nav,header {display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+  nav {font-size:.92rem;border-bottom:1px solid #405244;padding-bottom:.85rem}
+  a {color:#b3e4bf;text-underline-offset:.22rem}
+  main {display:grid;grid-template-columns:minmax(19rem,1fr) 2fr;gap:2rem}
+  h1,h2,h3 {line-height:1.2;text-wrap:balance}
+  h1 {font-size:1.7rem}
+  h2 {font-size:1.7rem;margin:.5rem 0 1rem}
+  h3 {margin:1.6rem 0 .6rem;font-size:1.05rem}
+  aside {position:sticky;top:1rem;align-self:start}
+  input,select,button {font:inherit;background:#1e2c24;border:1px solid #588266;padding:.65rem;border-radius:.3rem;width:100%;box-sizing:border-box;margin:.2rem 0}
+  button {cursor:pointer}
+  label,small {display:block;color:#b6c7b9;font-size:.9rem}
+  #results {max-height:calc(100vh - 17rem);overflow:auto}
+  #results a,article section a {display:block;text-decoration:none;border-bottom:1px solid #35443b;padding:.5rem .45rem}
+  #results a:hover,article section a:hover,[aria-current] {background:#2a4431}
+  #count {margin:.4rem 0}
+  .flag {color:#ffca85}
+  article {overflow-wrap:anywhere}
+  article p {line-height:1.7}
+  @media(max-width:760px) {
+    main {grid-template-columns:1fr;gap:1.5rem}
+    aside {position:static}
+    #results {max-height:11rem}
+  }
+</style>
+<nav>
+  <a href="review.html">Scene reviews</a>
+  <a href="wiki-index.html">Episode credits</a>
+  <a href="catalog-coverage.md">Coverage and limitations</a>
+  <a href="../breaking-bad-alternate-universe.md">Casting notes</a>
+</nav>
+<header><h1>Continuity catalog</h1></header>
+<main>
+  <aside>
+    <label>Search the catalog<input id="query" type="search" placeholder="Name, episode, phrase or prop"></label>
+    <label>Record type<select id="kind"><option value="">All records</option></select></label>
+    <small id="count" role="status"></small>
+    <div id="results"></div>
+  </aside>
+  <article id="detail"></article>
+</main>
+<script>
+const [records, links, issues] = /*RECORDS*/;
+const query = document.querySelector('#query');
+const kind = document.querySelector('#kind');
+const detail = document.querySelector('#detail');
+const results = document.querySelector('#results');
+const index = new Map();
+const warnings = new Map();
+const collator = new Intl.Collator('en', {numeric:true, sensitivity:'base'});
+const ids = Object.keys(records).sort((a,b) => {
+  if (records[a][0] === 'Episode' && records[b][0] === 'Episode') return collator.compare(a,b);
+  if (records[a][0] === 'Episode') return -1;
+  if (records[b][0] === 'Episode') return 1;
+  return collator.compare(records[a][1],records[b][1]);
+});
+const terms = new Map(ids.map(id => [id, [id,...records[id]].join(' ').toLowerCase()]));
+for (const type of [...new Set(ids.map(id => records[id][0]))].sort()) {
+  kind.add(new Option(type,type));
+}
+kind.add(new Option('Open checks','issues'));
+
+function addLink(source, label, target) {
+  if (!index.has(source)) index.set(source,new Map());
+  const groups = index.get(source);
+  if (!groups.has(label)) groups.set(label,[]);
+  groups.get(label).push(target);
+}
+for (const [source, label, target] of links) {
+  addLink(source,label,target);
+  const type = records[source][0];
+  const back = type === 'Relationship' ? 'Relationship · ' + label : type;
+  addLink(target,back,source);
+}
+for (const [key,message] of issues) {
+  if (!warnings.has(key)) warnings.set(key,[]);
+  warnings.get(key).push(message);
+}
+function element(container, tag, text) {
+  const child = document.createElement(tag);
+  child.textContent = text;
+  container.append(child);
+  return child;
+}
+function active() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    id = '';
+  }
+  if (Object.hasOwn(records,id)) return id;
+  return Object.hasOwn(records,'bb-s01e01') ? 'bb-s01e01' : ids[0];
+}
+function recordLink(container, id) {
+  const [type,title,description] = records[id];
+  const link = element(container,'a',title);
+  link.href = '#' + encodeURIComponent(id);
+  link.dataset.key = id;
+  if (id === active()) link.setAttribute('aria-current','page');
+  if (description) {
+    const snippet = description.length > 135 ? description.slice(0,135) + '…' : description;
+    element(link,'small',snippet);
+  } else {
+    element(link,'small',type);
+  }
+}
+function showResults() {
+  const words = query.value.trim().toLowerCase().split(/\s+/);
+  const matches = ids.filter(id => {
+    if (kind.value === 'issues' && !warnings.has(id)) return false;
+    if (kind.value && kind.value !== 'issues' && records[id][0] !== kind.value) return false;
+    return words.every(word => terms.get(id).includes(word));
+  });
+  document.querySelector('#count').textContent = matches.length.toLocaleString() + ' records';
+  results.replaceChildren();
+  let next = 0;
+  function more() {
+    const end = Math.min(next + 80,matches.length);
+    while (next < end) recordLink(results,matches[next++]);
+    if (next < matches.length) {
+      const button = element(results,'button','Show more');
+      button.onclick = () => {button.remove(); more()};
+    }
+  }
+  more();
+  results.scrollTop = 0;
+}
+function showDetail() {
+  const id = active();
+  if (!Object.hasOwn(records,id)) return;
+  const [type,title,description,source,revision] = records[id];
+  detail.replaceChildren();
+  element(detail,'small',type);
+  element(detail,'h2',title);
+  if (description) element(detail,'p',description);
+  for (const warning of warnings.get(id) || []) element(detail,'p',warning).className = 'flag';
+  if (source === 'original/continuity.json') {
+    const credit = element(detail,'small','Editorial interpretation · ');
+    element(credit,'a','Continuity guide').href = 'continuity.html#' + id.slice(0,9);
+    element(credit,'a',' · Wiki revision ' + revision).href =
+      'https://breakingbad.fandom.com/wiki/Special:PermanentLink/' + revision;
+  } else if (revision) {
+    const credit = element(detail,'small','Adapted from Breaking Bad Wiki contributors · ');
+    element(credit,'a',source + ' · revision ' + revision).href =
+      'https://breakingbad.fandom.com/wiki/Special:PermanentLink/' + revision;
+    element(credit,'a',' · Licensing').href = 'https://www.fandom.com/licensing';
+  } else element(detail,'small',source);
+  if (type === 'Episode' && id.startsWith('bb-')) {
+    element(detail,'a','Read the episode continuity guide').href = 'continuity.html#' + id;
+  }
+  if (type === 'Decision') element(detail,'a','Open scene review').href = 'review.html#' + id;
+  if (type === 'Beat') element(detail,'small','Wiki summary order · Question marks indicate wording to check.');
+  for (const [label,targets] of index.get(id) || []) {
+    const group = document.createElement('section');
+    detail.append(group);
+    element(group,'h3',label + ' (' + targets.length + ')');
+    targets.sort((a,b) => collator.compare(records[a][1],records[b][1]));
+    for (const target of targets) recordLink(group,target);
+  }
+  for (const link of results.querySelectorAll('a')) {
+    if (link.dataset.key === id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+}
+kind.addEventListener('change',showResults);
+query.addEventListener('input',showResults);
+window.addEventListener('hashchange', () => {showDetail(); window.scrollTo(0,0)});
+showResults();
+showDetail();
+</script>
+</html>

@@ -1,0 +1,791 @@
+{
+  "bb-s01e01": {
+    "title": "Pilot",
+    "page_id": 2041,
+    "revision_id": 198990,
+    "screen_order": "The desert emergency opens the episode. Rewind to Walt’s fiftieth birthday, his diagnosis and the ride-along, then return to the desert.",
+    "knowledge": "Walt recognizes Jesse. Skyler knows about the second job and has yet to hear the diagnosis.",
+    "continuity": "The RV and camcorder show the difference between the explanation Walt prepares and the one his family hears. Keep the excuse for teaming up with Jesse.",
+    "follow_up": [
+      "bb-s01e02",
+      "bb-s01e04",
+      "bb-s03e06"
+    ]
+  },
+  "bb-s01e02": {
+    "title": "Cat's in the Bag...",
+    "page_id": 2044,
+    "revision_id": 197317,
+    "screen_order": "Walt and Jesse discover a survivor. They split responsibilities while Skyler follows up on Jesse’s call.",
+    "knowledge": "Skyler identifies Jesse and accepts a marijuana story for now. She has a name to remember.",
+    "continuity": "Changing the caller changes the trail Skyler can follow. Track the house, the damaged bathroom and who has access to the basement.",
+    "follow_up": [
+      "bb-s01e03",
+      "bb-s02e03",
+      "bb-s03e01"
+    ]
+  },
+  "bb-s01e03": {
+    "title": "...and the Bag's in the River",
+    "page_id": 2048,
+    "revision_id": 198492,
+    "screen_order": "Walt remembers discussing the body’s composition with Gretchen. In the present, a shared sandwich almost changes his mind about freeing his captive.",
+    "knowledge": "Walt spots the missing piece of the plate. Jesse misses that discovery. Walt goes home ready to tell Skyler something.",
+    "continuity": "The proposed Rock gag could end the encounter before Walt makes his choice. Preserve the moral cost or record where it moves.",
+    "follow_up": [
+      "bb-s01e04",
+      "bb-s03e10",
+      "bb-s05e14"
+    ]
+  },
+  "bb-s01e04": {
+    "title": "Cancer Man",
+    "page_id": 2050,
+    "revision_id": 197745,
+    "screen_order": "The diagnosis reaches the family. Jesse tries going home. Walt confronts Ken after a series of humiliations.",
+    "knowledge": "Hank offers to look after the family. Jesse takes the blame for Jake, who knows the truth.",
+    "continuity": "Track which relatives know about the illness and why Jesse still has nowhere secure to live.",
+    "follow_up": [
+      "bb-s01e05",
+      "bb-s02e04"
+    ]
+  },
+  "bb-s01e05": {
+    "title": "Gray Matter",
+    "page_id": 2051,
+    "revision_id": 196300,
+    "screen_order": "At Elliott’s party a job offer becomes an offer of help. The family holds a talking-pillow intervention. Walt privately returns to Jesse.",
+    "knowledge": "Skyler believes Gretchen and Elliott will pay. Walt knows he declined their help.",
+    "continuity": "Preserve Walt’s ability to choose an honest exit. The pillow sets the rules for who is allowed to speak in this family.",
+    "follow_up": [
+      "bb-s02e06",
+      "bb-s05e15",
+      "bb-s05e16"
+    ]
+  },
+  "bb-s01e06": {
+    "title": "Crazy Handful of Nothin'",
+    "page_id": 2054,
+    "revision_id": 197438,
+    "screen_order": "Treatment starts. Jesse’s meeting with Tuco goes badly. Walt debuts a new identity to bargain for Jesse and himself.",
+    "knowledge": "Tuco learns the name Heisenberg. Hank’s school inquiry brings the investigation close to Walt’s day job.",
+    "continuity": "The shaved head and alias must remain legible across recasts. Give the school investigation a consequence even if the encounter becomes comic.",
+    "follow_up": [
+      "bb-s01e07",
+      "bb-s02e01",
+      "bb-s05e08"
+    ]
+  },
+  "bb-s01e07": {
+    "title": "A No-Rough-Stuff-Type Deal",
+    "page_id": 2056,
+    "revision_id": 198176,
+    "screen_order": "The baby shower and tiara dispute run alongside the partners’ growing commitment to Tuco. The junkyard meeting finishes on a shock.",
+    "knowledge": "Skyler discovers the gift was stolen. Both partners see how unpredictable Tuco is.",
+    "continuity": "The tiara creates a genuine grievance between sisters. The junkyard incident must leave Walt and Jesse frightened at the next opening.",
+    "follow_up": [
+      "bb-s02e01",
+      "bb-s02e03"
+    ]
+  },
+  "bb-s02e01": {
+    "title": "Seven Thirty-Seven",
+    "page_id": 2057,
+    "revision_id": 198830,
+    "screen_order": "A black-and-white glimpse of debris at the pool precedes the aftermath at the junkyard. Walt sets a financial target before Tuco takes the partners away.",
+    "knowledge": "Walt thinks he can put a number on his family’s future. Skyler has no explanation for his disappearance.",
+    "continuity": "Keep the pool imagery unexplained. The target becomes a measure of how often Walt moves his own finish line.",
+    "follow_up": [
+      "bb-s02e02",
+      "bb-s02e04",
+      "bb-s02e10",
+      "bb-s02e13",
+      "bb-s05e06"
+    ]
+  },
+  "bb-s02e02": {
+    "title": "Grilled",
+    "page_id": 2059,
+    "revision_id": 197676,
+    "screen_order": "At Hector’s house the partners try to survive Tuco. Hank’s search for Walt brings him to the same location.",
+    "knowledge": "Hector understands more than the visitors assume. Hank finds Tuco without discovering Walt and Jesse’s involvement.",
+    "continuity": "The bell has to convey usable information. Preserve Hank’s limited view of the encounter and the reason Hector remembers the pair.",
+    "follow_up": [
+      "bb-s02e03",
+      "bb-s02e05",
+      "bb-s03e07",
+      "bb-s04e13"
+    ]
+  },
+  "bb-s02e03": {
+    "title": "Bit by a Dead Bee",
+    "page_id": 2060,
+    "revision_id": 197744,
+    "screen_order": "Walt reappears in a supermarket. Jesse supplies an alibi. Hector faces a choice when questioned.",
+    "knowledge": "The official account rests on a medical explanation and Hector’s refusal to cooperate. Walt privately tells his psychiatrist a different story.",
+    "continuity": "Keep the distinction between what the family is told and what the doctor hears. Leave Skyler a reason to doubt the explanation.",
+    "follow_up": [
+      "bb-s02e04",
+      "bb-s02e13"
+    ]
+  },
+  "bb-s02e04": {
+    "title": "Down",
+    "page_id": 2061,
+    "revision_id": 197323,
+    "screen_order": "Another pool glimpse interrupts the timeline. Skyler withdraws while Jesse loses his home and the RV becomes his refuge.",
+    "knowledge": "Jesse learns how little help his parents will give him. Walt realizes ordinary conversation cannot restore Skyler’s trust.",
+    "continuity": "Jesse needs a credible route to a new address. Carry the household silence into the next episode.",
+    "follow_up": [
+      "bb-s02e05",
+      "bb-s02e10",
+      "bb-s02e13"
+    ]
+  },
+  "bb-s02e05": {
+    "title": "Breakage",
+    "page_id": 2062,
+    "revision_id": 197324,
+    "screen_order": "Recovery costs mount. Jesse rents from Jane and assembles a distribution crew. Hank struggles after the Tuco encounter.",
+    "knowledge": "Jane meets Jesse under an assumed surname. Hank hides panic behind professional confidence.",
+    "continuity": "The duplex places Jane and Jesse next door. Keep the private cost of Hank’s public reputation visible.",
+    "follow_up": [
+      "bb-s02e06",
+      "bb-s02e07",
+      "bb-s02e11"
+    ]
+  },
+  "bb-s02e06": {
+    "title": "Peekaboo",
+    "page_id": 2063,
+    "revision_id": 199485,
+    "screen_order": "Jesse encounters a neglected child while trying to recover stolen money. Gretchen confronts Walt about the payment story.",
+    "knowledge": "Gretchen learns what Walt told Skyler. Jesse knows what happened at the ATM, while the street hears a different version.",
+    "continuity": "If the ATM becomes a comedy bit, preserve Jesse’s care for the child and the false reputation that follows him.",
+    "follow_up": [
+      "bb-s02e07",
+      "bb-s02e13",
+      "bb-s03e11"
+    ]
+  },
+  "bb-s02e07": {
+    "title": "Negro y Azul",
+    "page_id": 2064,
+    "revision_id": 199487,
+    "screen_order": "A song carries Heisenberg’s reputation beyond Albuquerque. Hank arrives in El Paso. Skyler returns to Ted’s business.",
+    "knowledge": "Hank’s confidence breaks under pressure. Jesse and Jane begin to trust one another privately.",
+    "continuity": "The office gives Skyler an independent connection and access to the books. The public legend should grow faster than Walt understands.",
+    "follow_up": [
+      "bb-s02e08",
+      "bb-s02e11",
+      "bb-s03e03"
+    ]
+  },
+  "bb-s02e08": {
+    "title": "Better Call Saul (episode)",
+    "page_id": 25210,
+    "revision_id": 198825,
+    "screen_order": "Badger’s arrest brings Saul into the story. A substitute takes the blame, and Saul later finds Walt at school.",
+    "knowledge": "Saul connects the client to his civilian identity. Hank has reason to question the apparent arrest of Heisenberg.",
+    "continuity": "Keep the school visit consequential. Better Call Saul later revisits how much Saul actively chose this client.",
+    "follow_up": [
+      "bb-s02e09",
+      "bb-s02e12",
+      "bb-s05e01"
+    ]
+  },
+  "bb-s02e09": {
+    "title": "4 Days Out",
+    "page_id": 2066,
+    "revision_id": 198637,
+    "screen_order": "A scan prompts Walt to rush into an extended desert trip. The stranded partners return to a medical surprise.",
+    "knowledge": "Walt interprets the scan before hearing the result. The family hears good news that complicates his excuse to keep going.",
+    "continuity": "Preserve the RV’s isolation and the difference between fear and prognosis. El Camino returns to a diner conversation from this period.",
+    "follow_up": [
+      "bb-s02e10",
+      "bb-s03e06"
+    ]
+  },
+  "bb-s02e10": {
+    "title": "Over",
+    "page_id": 2067,
+    "revision_id": 196802,
+    "screen_order": "The pool mystery advances. Walt celebrates his prognosis badly, takes on home repairs and finally stakes out his territory.",
+    "knowledge": "Walt Jr. experiences the rivalry between Walt and Hank directly. Skyler sees how little relief the medical news has brought.",
+    "continuity": "Do not let a casting switch erase the son’s discomfort at the pool. Keep the contrast between quitting and defending territory.",
+    "follow_up": [
+      "bb-s02e11",
+      "bb-s02e13"
+    ]
+  },
+  "bb-s02e11": {
+    "title": "Mandala",
+    "page_id": 2068,
+    "revision_id": 197512,
+    "screen_order": "Combo’s death changes the business. Walt meets Gus, Jesse and Jane spiral, and Skyler goes into labor.",
+    "knowledge": "Gus sees Jesse as unreliable. Walt must choose between the deal and being present for Holly’s birth.",
+    "continuity": "The phone and missed birth make the cost personal. Keep Combo’s connection to the later street dispute traceable.",
+    "follow_up": [
+      "bb-s02e12",
+      "bb-s03e11",
+      "bb-s03e12"
+    ]
+  },
+  "bb-s02e12": {
+    "title": "Phoenix",
+    "page_id": 2069,
+    "revision_id": 192370,
+    "screen_order": "Jesse’s share becomes a dispute. Jane intervenes. Walt crosses paths with Donald before returning to the duplex.",
+    "knowledge": "Walt witnesses Jane’s death and withholds his role. Jesse and Donald each have only part of the story.",
+    "continuity": "Changing Jane’s fate affects Jesse’s guilt, Donald’s return to work, Walt’s near-confession and the desert revelation.",
+    "follow_up": [
+      "bb-s02e13",
+      "bb-s03e10",
+      "bb-s05e14"
+    ]
+  },
+  "bb-s02e13": {
+    "title": "ABQ",
+    "page_id": 2046,
+    "revision_id": 198441,
+    "screen_order": "Mike handles the immediate aftermath. Walt’s pre-surgery slip prompts Skyler to check his stories. The debris sequences finally acquire their cause.",
+    "knowledge": "Skyler learns that the money and visits were lies. Donald’s grief and the air disaster connect for the audience.",
+    "continuity": "Keep the consequences of Jane’s death in view. Moving the second-phone reveal also moves the point at which Skyler can demand answers.",
+    "follow_up": [
+      "bb-s03e01",
+      "bb-s03e02",
+      "bb-s05e14"
+    ]
+  },
+  "bb-s03e01": {
+    "title": "No Más",
+    "page_id": 2148,
+    "revision_id": 198616,
+    "screen_order": "The cousins arrive in the story. Walt addresses the school after the disaster and finally answers Skyler’s direct question.",
+    "knowledge": "Skyler learns the source of the money. Jesse leaves treatment with a harsh new view of himself.",
+    "continuity": "Track who knows the truth and who still thinks the separation is about an affair. Gus’s offer gives Walt another chance to stop.",
+    "follow_up": [
+      "bb-s03e02",
+      "bb-s03e03",
+      "bb-s03e05"
+    ]
+  },
+  "bb-s03e02": {
+    "title": "Caballo Sin Nombre",
+    "page_id": 2152,
+    "revision_id": 198533,
+    "screen_order": "Walt returns to the house. Jesse takes back his aunt’s home. A message interrupts the cousins’ visit.",
+    "knowledge": "Walt remains unaware of the immediate danger. The audience sees another party can redirect the cousins.",
+    "continuity": "The family home and Jesse’s new ownership both matter. Keep the unseen intervention distinct from what Walt believes he controls.",
+    "follow_up": [
+      "bb-s03e03",
+      "bb-s03e06",
+      "bb-s03e07"
+    ]
+  },
+  "bb-s03e03": {
+    "title": "I.F.T.",
+    "page_id": 2155,
+    "revision_id": 196806,
+    "screen_order": "Skyler tries to have Walt removed, then uses her relationship with Ted to force a response. Gus manages the cousins’ grievance.",
+    "knowledge": "Skyler understands disclosure could damage the children. Walt learns about Ted directly from her.",
+    "continuity": "Keep Skyler’s limited options and Walt’s reaction causal. The Ted connection later becomes a financial liability.",
+    "follow_up": [
+      "bb-s03e04",
+      "bb-s04e09",
+      "bb-s04e11"
+    ]
+  },
+  "bb-s03e04": {
+    "title": "Green Light",
+    "page_id": 2154,
+    "revision_id": 198726,
+    "screen_order": "Walt confronts Ted and loses his footing at work. Jesse’s independent efforts bring an offer through Gus’s network.",
+    "knowledge": "Walt realizes Jesse can operate without him. Hank continues following the RV lead instead of leaving for El Paso.",
+    "continuity": "Leave Walt a reason to resent a deal he previously refused. Keep Hank’s investigative progress independent of Walt’s scenes.",
+    "follow_up": [
+      "bb-s03e05",
+      "bb-s03e06"
+    ]
+  },
+  "bb-s03e05": {
+    "title": "Más",
+    "page_id": 2159,
+    "revision_id": 198864,
+    "screen_order": "A flashback explains the original RV purchase. Gus shows Walt the lab and appeals to his idea of providing for a family.",
+    "knowledge": "The viewer understands Combo’s connection to the vehicle. Hank locates the family it came from.",
+    "continuity": "Track who has the means to identify the RV and why Walt accepts a new workplace while family life falls apart.",
+    "follow_up": [
+      "bb-s03e06",
+      "bb-s03e07",
+      "bb-s04e01"
+    ]
+  },
+  "bb-s03e06": {
+    "title": "Sunset",
+    "page_id": 2160,
+    "revision_id": 199475,
+    "screen_order": "Hank closes in on the RV at the salvage yard. A false emergency draws him away. Gus redirects the cousins.",
+    "knowledge": "Hank learns the call about Marie was false. He can connect it to Jesse before he can explain Walt’s involvement.",
+    "continuity": "The call becomes evidence in the garage confrontation. A new joke must still leave Hank a personal grievance and a question about the caller.",
+    "follow_up": [
+      "bb-s03e07",
+      "bb-s05e09"
+    ]
+  },
+  "bb-s03e07": {
+    "title": "One Minute",
+    "page_id": 2161,
+    "revision_id": 199108,
+    "screen_order": "A childhood flashback establishes Hector’s lesson about family. Hank faces disciplinary consequences before receiving a warning in the parking lot.",
+    "knowledge": "Hank has a minute to react and little context. Jesse’s leverage makes Walt reconsider his lab partner.",
+    "continuity": "Carry the consequences into Hank’s recovery. Keep Walt’s choice of partner connected to Jesse’s threat to expose him.",
+    "follow_up": [
+      "bb-s03e08",
+      "bb-s03e09",
+      "bb-s03e13"
+    ]
+  },
+  "bb-s03e08": {
+    "title": "I See You",
+    "page_id": 2162,
+    "revision_id": 198882,
+    "screen_order": "Hank’s family gathers at the hospital while production stalls. Gus uses a public visit to control appearances.",
+    "knowledge": "Walt recognizes the overlap between his employer and his family. The public sees a generous local businessman.",
+    "continuity": "Maintain separate public and private readings of Gus’s visit. Hank’s recovery must have a cost someone needs to cover.",
+    "follow_up": [
+      "bb-s03e09",
+      "bb-s03e11",
+      "bb-s04e08"
+    ]
+  },
+  "bb-s03e09": {
+    "title": "Kafkaesque",
+    "page_id": 2163,
+    "revision_id": 198854,
+    "screen_order": "Skyler proposes a gambling story to explain paying Hank’s bills. Jesse questions the value of the partners’ deal.",
+    "knowledge": "Marie hears a plausible account of the money. Jesse begins treating the business as unfair to him.",
+    "continuity": "Track the audience for the gambling story. Its later use in the recorded confession makes those bills consequential.",
+    "follow_up": [
+      "bb-s03e11",
+      "bb-s04e04",
+      "bb-s05e11"
+    ]
+  },
+  "bb-s03e10": {
+    "title": "Fly",
+    "page_id": 2164,
+    "revision_id": 199455,
+    "screen_order": "A fly stops work in the lab. Walt talks about the night Jane died and almost tells Jesse more.",
+    "knowledge": "Jesse hears about Walt meeting Donald. He still lacks the decisive fact about Jane’s last moments.",
+    "continuity": "The joke can expand the obsessive cleanup. Keep the exact boundary of what Walt admits so the later disclosure still lands.",
+    "follow_up": [
+      "bb-s05e14"
+    ]
+  },
+  "bb-s03e11": {
+    "title": "Abiquiú",
+    "page_id": 2165,
+    "revision_id": 198886,
+    "screen_order": "A museum memory reframes Jane. Jesse meets Andrea and learns about Tomás. Skyler pushes for the car wash.",
+    "knowledge": "Jesse connects Andrea’s family to Combo’s death. Skyler sees flaws in Saul’s money story.",
+    "continuity": "Keep the connection between Tomás and Combo clear. The car wash has to make sense to an outsider as a family business.",
+    "follow_up": [
+      "bb-s03e12",
+      "bb-s04e03",
+      "bb-s04e12"
+    ]
+  },
+  "bb-s03e12": {
+    "title": "Half Measures",
+    "page_id": 2391,
+    "revision_id": 198049,
+    "screen_order": "Mike tells Walt about a past compromise. A truce collapses after news about Tomás, and Walt intervenes for Jesse.",
+    "knowledge": "Jesse learns the truce did not protect the child. Walt openly puts Jesse ahead of the arrangement with Gus.",
+    "continuity": "The intervention must cost Walt his standing with Gus. A comic rescue still leaves the partners dependent on one another.",
+    "follow_up": [
+      "bb-s03e13",
+      "bb-s04e01"
+    ]
+  },
+  "bb-s03e13": {
+    "title": "Full Measure",
+    "page_id": 2392,
+    "revision_id": 196000,
+    "screen_order": "A flashback shows the Whites choosing their home. In the present Walt realizes Gale could replace him, and Jesse acts on Walt’s call.",
+    "knowledge": "Jesse becomes responsible for a choice Walt set in motion. Gus’s side loses its planned replacement.",
+    "continuity": "Keep the contrast between the young couple’s expectations and Walt’s current priorities. Track Gale’s apartment and notebook into the investigation.",
+    "follow_up": [
+      "bb-s04e01",
+      "bb-s04e04",
+      "bb-s04e07",
+      "bb-s05e08"
+    ]
+  },
+  "bb-s04e01": {
+    "title": "Box Cutter",
+    "page_id": 2934,
+    "revision_id": 197924,
+    "screen_order": "Gale’s earlier conversation with Gus explains how Walt came to the lab. The partners wait to learn the cost of Gale’s death.",
+    "knowledge": "Walt and Jesse learn they are useful and profoundly unsafe. Investigators have access to what Gale left behind.",
+    "continuity": "Keep the professional threat separate from Jesse’s guilt. The notebook must survive the change of personnel.",
+    "follow_up": [
+      "bb-s04e02",
+      "bb-s04e04",
+      "bb-s04e07"
+    ]
+  },
+  "bb-s04e02": {
+    "title": "Thirty-Eight Snub",
+    "page_id": 2915,
+    "revision_id": 197965,
+    "screen_order": "Walt seeks an ally in Mike. Jesse fills the house with noise and company. Hank shuts Marie out during recovery.",
+    "knowledge": "Mike declines Walt’s approach. Jesse’s behavior shows what he cannot tell his guests.",
+    "continuity": "Preserve Jesse’s need to escape silence. Hank’s isolation makes the return of investigative work meaningful.",
+    "follow_up": [
+      "bb-s04e03",
+      "bb-s04e04",
+      "bb-s04e05"
+    ]
+  },
+  "bb-s04e03": {
+    "title": "Open House",
+    "page_id": 2935,
+    "revision_id": 197718,
+    "screen_order": "Marie revisits her compulsions at open houses. Hank receives Gale’s case file. Skyler closes in on Bogdan’s price.",
+    "knowledge": "Marie’s predicament unexpectedly brings Hank back to police work. Skyler demonstrates how well she can manage a negotiation.",
+    "continuity": "Bogdan’s eyebrows can carry a joke, but the transaction must go through. Keep the reason Gale’s case reaches Hank.",
+    "follow_up": [
+      "bb-s04e04",
+      "bb-s04e06"
+    ]
+  },
+  "bb-s04e04": {
+    "title": "Bullet Points",
+    "page_id": 2985,
+    "revision_id": 197063,
+    "screen_order": "The Whites rehearse their gambling story. Hank shares Gale’s notebook and the initials in its dedication. Mike takes Jesse out of town.",
+    "knowledge": "Walt sees what Hank has and supplies another reading of the initials. Jesse leaves without knowing the plan.",
+    "continuity": "Changes to the notebook affect the later book discovery. Track which family members have heard the rehearsed story.",
+    "follow_up": [
+      "bb-s04e05",
+      "bb-s05e08",
+      "bb-s05e09"
+    ]
+  },
+  "bb-s04e05": {
+    "title": "Shotgun",
+    "page_id": 2986,
+    "revision_id": 197700,
+    "screen_order": "Jesse spends a day on the road with Mike. Walt’s pride at dinner prompts Hank to reconsider whether Gale was the mastermind.",
+    "knowledge": "Jesse feels useful again. Walt fails to see how much his own correction matters to Hank.",
+    "continuity": "If Mike’s manner becomes comic, preserve the confidence Jesse gains. Leave a reason for Hank to reopen the case.",
+    "follow_up": [
+      "bb-s04e06",
+      "bb-s04e07",
+      "bb-s04e08"
+    ]
+  },
+  "bb-s04e06": {
+    "title": "Cornered",
+    "page_id": 2987,
+    "revision_id": 197655,
+    "screen_order": "Walt describes himself as a source of danger. Skyler insists the conspicuous new car must go. Jesse settles into a new role.",
+    "knowledge": "Skyler hears how Walt sees himself. Walt suspects Jesse’s new confidence is being cultivated.",
+    "continuity": "The car and car wash should tell compatible stories about what the family can publicly afford. Keep Jesse’s divided loyalties active.",
+    "follow_up": [
+      "bb-s04e07",
+      "bb-s04e09",
+      "bb-s05e04"
+    ]
+  },
+  "bb-s04e07": {
+    "title": "Problem Dog",
+    "page_id": 2988,
+    "revision_id": 193564,
+    "screen_order": "Jesse tells the group an indirect story about Gale. Hank lays out the connections he has found around Gus.",
+    "knowledge": "Jesse seeks judgment without naming his victim. Hank can make a case for scrutiny while his colleagues remain skeptical.",
+    "continuity": "A comic support-group scene still needs Jesse to reject easy absolution. Preserve the paper trail that gets Gus interviewed.",
+    "follow_up": [
+      "bb-s04e08",
+      "bb-s04e09"
+    ]
+  },
+  "bb-s04e08": {
+    "title": "Hermanos",
+    "page_id": 3062,
+    "revision_id": 194835,
+    "screen_order": "Gus explains his connection to Gale. A poolside flashback reveals Max’s death years earlier.",
+    "knowledge": "The audience learns why Hector matters to Gus. Hank remains suspicious despite Gus’s explanation.",
+    "continuity": "Keep the memory outside Hank’s knowledge. Hector’s bell later carries both the history and the payoff.",
+    "follow_up": [
+      "bb-s04e10",
+      "bb-s04e13"
+    ]
+  },
+  "bb-s04e09": {
+    "title": "Bug",
+    "page_id": 3068,
+    "revision_id": 198874,
+    "screen_order": "Skyler faces Ted’s tax problem. Walt learns Jesse has concealed contact with Gus. Their confrontation breaks the partnership further.",
+    "knowledge": "Jesse knows Walt has been monitoring him. Skyler recognizes that Ted’s exposure threatens her own family.",
+    "continuity": "The argument makes Jesse’s later refusal credible. Record when Ted’s liability starts competing for the family’s cash.",
+    "follow_up": [
+      "bb-s04e10",
+      "bb-s04e11",
+      "bb-s04e12"
+    ]
+  },
+  "bb-s04e10": {
+    "title": "Salud",
+    "page_id": 3188,
+    "revision_id": 197547,
+    "screen_order": "Jesse proves himself in Mexico. Gus returns to the pool connected to Max. Walt Jr. cares for his father after the fight.",
+    "knowledge": "Jesse learns he can succeed away from Walt. Walt Jr. hears his father call him Jesse without knowing why.",
+    "continuity": "The name slip needs an emotional consequence even with a new actor playing Junior. Keep the Mexico trip’s cost to Mike visible.",
+    "follow_up": [
+      "bb-s04e11",
+      "bb-s05e01"
+    ]
+  },
+  "bb-s04e11": {
+    "title": "Crawl Space",
+    "page_id": 3202,
+    "revision_id": 198859,
+    "screen_order": "Gus threatens Walt’s family. Ted’s crisis consumes the money Skyler arranged for him. Walt searches the crawl space.",
+    "knowledge": "Walt discovers the missing cash when he needs an exit. Marie receives a warning about Hank.",
+    "continuity": "The crawl-space reaction depends on the audience already knowing where the money went. Preserve the family’s reason to gather under protection.",
+    "follow_up": [
+      "bb-s04e12",
+      "bb-s04e13",
+      "bb-s05e11"
+    ]
+  },
+  "bb-s04e12": {
+    "title": "End Times",
+    "page_id": 3264,
+    "revision_id": 197583,
+    "screen_order": "The family takes shelter. Brock falls ill. Jesse confronts Walt over a missing cigarette, then accepts a different explanation.",
+    "knowledge": "Jesse suspects Walt and then redirects his anger. The viewer still lacks the final clue about Brock.",
+    "continuity": "Keep the missing object, the illness and the cause distinct. Later recognition depends on the first two seeming connected now.",
+    "follow_up": [
+      "bb-s04e13",
+      "bb-s05e02",
+      "bb-s05e11"
+    ]
+  },
+  "bb-s04e13": {
+    "title": "Face Off",
+    "page_id": 3287,
+    "revision_id": 194208,
+    "screen_order": "Hector and Walt’s interests align. The lab is lost. A final garden shot reframes the explanation for Brock’s illness.",
+    "knowledge": "Walt announces victory to Skyler. The audience sees a clue that Jesse misses.",
+    "continuity": "Changing the bell payoff changes Gus’s ending. Preserve the gap between what the viewer suspects and what Jesse can establish.",
+    "follow_up": [
+      "bb-s05e01",
+      "bb-s05e02",
+      "bb-s05e11"
+    ]
+  },
+  "bb-s05e01": {
+    "title": "Live Free or Die",
+    "page_id": 4137,
+    "revision_id": 198229,
+    "screen_order": "A flash-forward shows Walt on his fifty-second birthday. Back after Gus’s death, the partners worry about evidence and Skyler visits Ted.",
+    "knowledge": "Skyler sees the impact of the pressure on Ted. A damaged photograph exposes a financial lead to investigators.",
+    "continuity": "Keep the future opening distinct from the immediate aftermath. The photograph matters to Mike’s financial story.",
+    "follow_up": [
+      "bb-s05e02",
+      "bb-s05e07",
+      "bb-s05e09",
+      "bb-s05e16"
+    ]
+  },
+  "bb-s05e02": {
+    "title": "Madrigal",
+    "page_id": 4138,
+    "revision_id": 198004,
+    "screen_order": "The investigation reaches Madrigal. Lydia seeks reassurance. Walt stages a discovery that settles Jesse’s immediate doubts.",
+    "knowledge": "Jesse believes he misplaced the cigarette. Mike learns the financial arrangements for his people are vulnerable.",
+    "continuity": "Keep Jesse’s relief sincere. Lydia’s fear and Mike’s obligations drive the new partnership.",
+    "follow_up": [
+      "bb-s05e03",
+      "bb-s05e05",
+      "bb-s05e08",
+      "bb-s05e11"
+    ]
+  },
+  "bb-s05e03": {
+    "title": "Hazard Pay",
+    "page_id": 4139,
+    "revision_id": 197828,
+    "screen_order": "The partners begin operating from temporary workplaces. Mike explains the recurring payments. Marie presses Walt about Skyler.",
+    "knowledge": "Jesse sees the deductions from their earnings. Marie receives Walt’s selective account of the marriage.",
+    "continuity": "A parody of the payout still needs to account for Mike’s people. Track the family version of Skyler’s distress.",
+    "follow_up": [
+      "bb-s05e04",
+      "bb-s05e06",
+      "bb-s05e08"
+    ]
+  },
+  "bb-s05e04": {
+    "title": "Fifty-One",
+    "page_id": 4501,
+    "revision_id": 198058,
+    "screen_order": "Walt turns fifty-one. Skyler’s actions at the pool bring Hank and Marie into the family’s childcare arrangements.",
+    "knowledge": "Skyler tells Walt how frightened she is. Hank and Marie see a crisis without understanding its cause.",
+    "continuity": "The birthday establishes the year since the pilot. Preserve where the children are staying and why Skyler wants them there.",
+    "follow_up": [
+      "bb-s05e05",
+      "bb-s05e08",
+      "bb-s05e10"
+    ]
+  },
+  "bb-s05e05": {
+    "title": "Dead Freight",
+    "page_id": 4502,
+    "revision_id": 197931,
+    "screen_order": "A child’s ride opens the episode. The partners carry out their plan at the railway and discover the child witnessed it.",
+    "knowledge": "Jesse and Walt see Todd’s response. The audience can now place the opening in the main action.",
+    "continuity": "The child’s fate changes Jesse’s willingness to continue. Treat the apparent success and the consequence as separate beats.",
+    "follow_up": [
+      "bb-s05e06",
+      "bb-s05e07",
+      "bb-s05e11"
+    ]
+  },
+  "bb-s05e06": {
+    "title": "Buyout",
+    "page_id": 4503,
+    "revision_id": 195783,
+    "screen_order": "The group deals with Drew Sharp’s death. Mike and Jesse want out. Walt tells Jesse what Gray Matter still means to him.",
+    "knowledge": "Jesse learns why a large payout cannot satisfy Walt. Skyler encounters Jesse at an uncomfortable dinner.",
+    "continuity": "Walt’s refusal is about what he thinks he lost. If the payout changes, keep a reason money alone cannot end the story.",
+    "follow_up": [
+      "bb-s05e07",
+      "bb-s05e15"
+    ]
+  },
+  "bb-s05e07": {
+    "title": "Say My Name",
+    "page_id": 4504,
+    "revision_id": 198095,
+    "screen_order": "Walt negotiates to continue. Jesse tries to walk away. Mike prepares to disappear and meets Walt for the last time.",
+    "knowledge": "Walt realizes too late that Lydia could supply what he demanded from Mike. Jesse has yet to learn what happened.",
+    "continuity": "Preserve the gulf between Mike’s fate and what Jesse is told. His granddaughter gives the departure a cost.",
+    "follow_up": [
+      "bb-s05e08",
+      "bb-s05e09",
+      "bb-s05e14"
+    ]
+  },
+  "bb-s05e08": {
+    "title": "Gliding Over All",
+    "page_id": 5194,
+    "revision_id": 197682,
+    "screen_order": "Walt expands the business and eventually tells Skyler he is out. Hank opens Gale’s inscribed book in the Whites’ bathroom.",
+    "knowledge": "Hank connects the dedication with the earlier notebook. The family gathering continues without anyone recognizing what changed.",
+    "continuity": "The book must reach the bathroom and Hank must remember the initials. Keep the apparent peace long enough for the discovery to interrupt it.",
+    "follow_up": [
+      "bb-s05e09",
+      "bb-s05e11"
+    ]
+  },
+  "bb-s05e09": {
+    "title": "Blood Money",
+    "page_id": 5925,
+    "revision_id": 194210,
+    "screen_order": "A future visit to the ruined White house opens the episode. Return to Hank’s discovery, the missing book and the garage confrontation.",
+    "knowledge": "Hank understands who Walt is. Walt realizes Hank knows. Skyler has yet to hear what happened in the garage.",
+    "continuity": "The proposed finale cuts off seven episodes. Decide what becomes of Jesse, the children, the buried money and the future-house opening before ending here.",
+    "follow_up": [
+      "bb-s05e10",
+      "bb-s05e11",
+      "bb-s05e12",
+      "bb-s05e13",
+      "bb-s05e14",
+      "bb-s05e15",
+      "bb-s05e16"
+    ]
+  },
+  "bb-s05e10": {
+    "title": "Buried",
+    "page_id": 5988,
+    "revision_id": 198034,
+    "screen_order": "Hank reaches Skyler first. Walt conceals the money. Marie confronts Skyler, while Jesse draws police attention.",
+    "knowledge": "Hank learns Skyler will not give him the account he expected. Marie realizes how long her sister has known.",
+    "continuity": "Track the money’s location and the lottery ticket. If the garage remains the finale, mark which of these family confrontations are deliberately lost.",
+    "follow_up": [
+      "bb-s05e11",
+      "bb-s05e13",
+      "bb-s05e14",
+      "bb-s05e16"
+    ]
+  },
+  "bb-s05e11": {
+    "title": "Confessions",
+    "page_id": 6024,
+    "revision_id": 198630,
+    "screen_order": "A family meeting gives way to Walt’s recorded accusation. Jesse prepares to leave, then realizes what Huell’s earlier contact meant.",
+    "knowledge": "Hank and Marie understand the danger posed by their medical bills. Jesse connects the missing cigarette to Brock and confronts Saul.",
+    "continuity": "The recording needs the older gambling story. Jesse’s realization depends on a repeated experience that changes his interpretation of the first.",
+    "follow_up": [
+      "bb-s05e12",
+      "bb-s05e13"
+    ]
+  },
+  "bb-s05e12": {
+    "title": "Rabid Dog",
+    "page_id": 6288,
+    "revision_id": 197679,
+    "screen_order": "Walt finds the house soaked in gasoline. The episode rewinds to show Hank interrupting Jesse and proposing cooperation.",
+    "knowledge": "The audience learns why the house survived. Jesse believes the meeting is unsafe. Walt misreads the failed encounter.",
+    "continuity": "Preserve the second perspective on the same house and the misunderstanding at the plaza. Those choices carry the conflict into the desert.",
+    "follow_up": [
+      "bb-s05e13"
+    ]
+  },
+  "bb-s05e13": {
+    "title": "To'hajiilee",
+    "page_id": 6289,
+    "revision_id": 198045,
+    "screen_order": "Jesse and Hank exploit Walt’s fear of losing his money. Walt returns to the desert and discovers Jesse’s alliance.",
+    "knowledge": "Hank believes he has won and calls Marie. Walt sees the cost of involving Jack even after he tries to call him off.",
+    "continuity": "Keep the family call and the reversal in that order. Revisit the pilot’s landscape so the return has meaning.",
+    "follow_up": [
+      "bb-s05e14"
+    ]
+  },
+  "bb-s05e14": {
+    "title": "Ozymandias",
+    "page_id": 6280,
+    "revision_id": 198909,
+    "screen_order": "A memory of the first desert trip leads back to its aftermath. The family fractures. Walt calls Skyler while police listen.",
+    "knowledge": "Walt tells Jesse about Jane. Junior learns the truth about his father. Skyler has to interpret what Walt is doing on the call.",
+    "continuity": "Keep each revelation tied to its listener. Changing Hank’s fate alters Marie’s message, the confrontation at home and the later offer to Skyler.",
+    "follow_up": [
+      "bb-s05e15",
+      "bb-s05e16"
+    ]
+  },
+  "bb-s05e15": {
+    "title": "Granite State",
+    "page_id": 6112,
+    "revision_id": 198903,
+    "screen_order": "Walt and Saul share temporary quarters before separating. Time passes in New Hampshire. Junior rejects Walt’s call and a television interview changes his course.",
+    "knowledge": "Walt learns his son wants nothing from him. Jesse sees how his captors can punish resistance.",
+    "continuity": "The interview revives the Gray Matter grievance. Saul’s destination connects to Gene’s later life in Better Call Saul. Keep Jesse’s circumstances relevant to El Camino.",
+    "follow_up": [
+      "bb-s05e16"
+    ]
+  },
+  "bb-s05e16": {
+    "title": "Felina",
+    "page_id": 6106,
+    "revision_id": 198858,
+    "screen_order": "The story catches up to the earlier flash-forwards. Walt visits the Schwartzes and Skyler before the final confrontation. Jesse leaves alone.",
+    "knowledge": "Skyler hears Walt own his motives and receives information about Hank. Jesse makes his own last choice about Walt.",
+    "continuity": "Decide whether the family’s financial arrangement, Skyler’s new leverage and Jesse’s escape survive any earlier ending. El Camino follows Jesse directly.",
+    "follow_up": []
+  }
+}

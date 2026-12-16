@@ -18,7 +18,10 @@ DATABASE = LOCAL / "breakingbad.sqlite3"
 REPORT = ROOT / "build" / "wiki-coverage.md"
 WIKI_HOSTS = {"breakingbad.fandom.com", "breakingbad.wikia.com"}
 HEADING = re.compile(r"^(={2,6})[ \t]*(.*?)[ \t]*\1[ \t]*$", re.MULTILINE)
-CAST_LINE = re.compile(r"^\*+[ \t]*\[\[([^\]|#]+)(?:\|[^\]]+)?\]\]\s+as\s+\[\[([^\]|#]+)", re.MULTILINE)
+CAST_LINE = re.compile(
+    r"^\**[ \t]*\[\[([^\]|#\n]+)(?:\|[^\]\n]+)?\]\]\s+as\s+"
+    r"\[\[([^\]|#\n]+)(?:#[^\]|\n]*)?(?:\|([^\]\n]+))?\]\]", re.MULTILINE
+)
 MARKUP_REFERENCE = re.compile(r"\[\[[ \t]*(Category|File|Image)[ \t]*:[ \t]*([^\]|\r\n]+)", re.IGNORECASE)
 GALLERY = re.compile(r"<gallery\b[^>]*>(.*?)</gallery\s*>", re.IGNORECASE | re.DOTALL)
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -84,11 +87,20 @@ def load_xml(source, connection):
             redirect = element.find("{*}redirect")
             content = revision.find("{*}text")
             wikitext = content.text if content is not None and "deleted" not in content.attrib else None
-            connection.execute("INSERT INTO pages VALUES (?, ?, ?, ?, ?, ?, ?)", (
+            record = (
                 page_id, int(element.findtext("{*}ns")), element.findtext("{*}title"),
                 int(revision.findtext("{*}id")), revision.findtext("{*}timestamp"),
                 redirect.get("title") if redirect is not None else None, wikitext,
-            ))
+            )
+            # WikiTeam exports can repeat a page when a title appears twice.
+            try:
+                connection.execute("INSERT INTO pages VALUES (?, ?, ?, ?, ?, ?, ?)", record)
+            except sqlite3.IntegrityError:
+                existing = connection.execute("SELECT * FROM pages WHERE page_id = ?", (page_id,)).fetchone()
+                if existing != record:
+                    raise
+                root.remove(element)
+                continue
             connection.executemany(
                 "INSERT INTO page_references VALUES (?, ?, ?)",
                 ((page_id, kind, target) for kind, target in sorted(set(references(wikitext or "")))),
@@ -107,7 +119,13 @@ def credit_pairs(wikitext):
             continue
         end = next((match.start() for match in headings[position + 1:]
                     if len(match[1]) <= len(heading[1])), len(text))
-        return {(actor.strip(), role.strip()) for actor, role in CAST_LINE.findall(text[heading.end():end])}
+        pairs = set()
+        for actor, role, label in CAST_LINE.findall(text[heading.end():end]):
+            # The No Más credit links the unnamed teacher to the school article.
+            if role == "J. P. Wynne High School" and label == "Teacher":
+                role = label
+            pairs.add((actor.strip(), role.strip()))
+        return pairs
     return set()
 
 
