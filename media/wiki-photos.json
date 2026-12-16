@@ -1,0 +1,43 @@
+{
+  "discovery_sources": [
+    {"label": "Franchise cast", "url": "https://breakingbad.fandom.com/wiki/Category:Cast_Members"},
+    {"label": "Character image categories", "url": "https://breakingbad.fandom.com/wiki/Category:Character_images"},
+    {"label": "Official episode photos", "url": "https://breakingbad.fandom.com/wiki/Category:Episode_official_photos"},
+    {"label": "Promotional images", "url": "https://breakingbad.fandom.com/wiki/Category:Promotional_images"}
+  ],
+  "photos": [
+    {
+      "id": "crystal-plaza-hank-jr",
+      "file": "1x03 - Hank and Jr at the Crystal Plaza.jpg",
+      "file_url": "https://breakingbad.fandom.com/wiki/File:1x03_-_Hank_and_Jr_at_the_Crystal_Plaza.jpg",
+      "discovery_url": "https://breakingbad.fandom.com/wiki/Category:Images_of_Walter_White_Jr.",
+      "kind": "Episode still",
+      "characters": ["hank", "walt-jr"],
+      "performers": ["dean-norris", "rj-mitte"],
+      "verification": "Listed in indexed category. Subjects inferred from the filename.",
+      "reuse": "Unverified"
+    },
+    {
+      "id": "walt-season-five-promo",
+      "file": "BB-S5B-Walt-590.jpg",
+      "file_url": "https://breakingbad.fandom.com/wiki/File:BB-S5B-Walt-590.jpg",
+      "discovery_url": "https://breakingbad.fandom.com/wiki/Category:Promotional_images",
+      "kind": "Promotional image",
+      "characters": ["walt"],
+      "performers": ["bryan-cranston"],
+      "verification": "Listed in indexed category. Subject inferred from the filename.",
+      "reuse": "Unverified"
+    },
+    {
+      "id": "hank-promo",
+      "file": "BBWA Hank Schrader.jpg",
+      "file_url": "https://breakingbad.fandom.com/wiki/File:BBWA_Hank_Schrader.jpg",
+      "discovery_url": "https://breakingbad.fandom.com/wiki/Category:Promotional_images",
+      "kind": "Promotional image",
+      "characters": ["hank"],
+      "performers": ["dean-norris"],
+      "verification": "Listed in indexed category. Subject inferred from the filename.",
+      "reuse": "Unverified"
+    }
+  ]
+}

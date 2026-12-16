@@ -1,0 +1,85 @@
+{
+  "works": [
+    {
+      "id": "breaking-bad",
+      "title": "Breaking Bad",
+      "relationship": "Original series",
+      "source": "https://breakingbad.fandom.com/wiki/Breaking_Bad_(TV_series)"
+    },
+    {
+      "id": "better-call-saul",
+      "title": "Better Call Saul",
+      "relationship": "Spinoff with events before, during, and after the original series",
+      "source": "https://breakingbad.fandom.com/wiki/Timeline"
+    },
+    {
+      "id": "el-camino",
+      "title": "El Camino: A Breaking Bad Movie",
+      "relationship": "Follow-up film centered on Jesse Pinkman",
+      "source": "https://www.amc.com/blogs/amc-premiere-date-el-camino-breaking-bad-marathon--1004392"
+    },
+    {
+      "id": "breaking-bad-minisodes",
+      "title": "Breaking Bad Original Minisodes",
+      "relationship": "Promotional shorts linked to Breaking Bad",
+      "source": "https://breakingbad.fandom.com/wiki/Category:Minisodes"
+    },
+    {
+      "id": "employee-training",
+      "title": "Better Call Saul Employee Training",
+      "relationship": "In-universe web series linked to Better Call Saul",
+      "source": "https://www.amc.com/shows/better-call-saul-employee-training/seasons/season-2--1002279"
+    },
+    {
+      "id": "slippin-jimmy",
+      "title": "Better Call Saul Presents: Slippin' Jimmy",
+      "relationship": "Animated spinoff",
+      "source": "https://www.amc.com/shows/better-call-saul-presents-slippin-jimmy--1053975"
+    },
+    {
+      "id": "the-broken-and-the-bad",
+      "title": "The Broken and the Bad",
+      "relationship": "Companion documentary series",
+      "source": "https://www.amc.com/shows/the-broken-and-the-bad-hosted-by-giancarlo-esposito/seasons/season-1--1008199"
+    }
+  ],
+  "performers": [
+    {"id": "bryan-cranston", "name": "Bryan Cranston", "wiki": "https://breakingbad.fandom.com/wiki/Bryan_Cranston"},
+    {"id": "dean-norris", "name": "Dean Norris", "wiki": "https://breakingbad.fandom.com/wiki/Dean_Norris"},
+    {"id": "rj-mitte", "name": "RJ Mitte", "wiki": "https://breakingbad.fandom.com/wiki/RJ_Mitte"}
+  ],
+  "characters": [
+    {"id": "walt", "name": "Walter White"},
+    {"id": "hank", "name": "Hank Schrader"},
+    {"id": "walt-jr", "name": "Walter White Jr."}
+  ],
+  "installments": [
+    {"id": "bb-s01e01", "work": "breaking-bad", "slot": "S01E01", "title": "Pilot", "source": "https://breakingbad.fandom.com/wiki/Pilot"},
+    {"id": "bb-s05e09", "work": "breaking-bad", "slot": "S05E09", "title": "Blood Money", "source": "https://breakingbad.fandom.com/wiki/Blood_Money"}
+  ],
+  "credits": [
+    {"performer": "bryan-cranston", "character": "walt", "installment": "bb-s05e09", "evidence": "wiki episode listing"},
+    {"performer": "dean-norris", "character": "hank", "installment": "bb-s05e09", "evidence": "wiki episode listing"},
+    {"performer": "rj-mitte", "character": "walt-jr", "installment": "bb-s01e01", "evidence": "wiki episode listing"}
+  ],
+  "anchors": [
+    {
+      "id": "hanks-garage",
+      "installment": "bb-s05e09",
+      "label": "Hank confronts Walt in the garage",
+      "characters": ["hank", "walt"],
+      "summary": "Hank confronts Walt about his identity. The scene ends the episode and sets up the fallout that follows.",
+      "source": "https://breakingbad.fandom.com/wiki/Blood_Money",
+      "locator": "Original episode's closing garage sequence. Edition and timecode pending."
+    },
+    {
+      "id": "walt-jr-pilot",
+      "installment": "bb-s01e01",
+      "label": "Walter Jr. in the pilot",
+      "characters": ["walt-jr"],
+      "summary": "RJ Mitte plays Walter Jr. in the pilot. The character uses crutches.",
+      "source": "https://breakingbad.fandom.com/wiki/Pilot",
+      "locator": "Original cast listing and character appearance. First scene timecode pending."
+    }
+  ]
+}

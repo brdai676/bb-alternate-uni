@@ -1,0 +1,35 @@
+{
+  "id": "garage-finale",
+  "title": "The garage becomes the finale",
+  "original": "hanks-garage",
+  "script": "garage-finale.fountain",
+  "decisions": [
+    {
+      "id": "garage-final-scene",
+      "type": "Story",
+      "status": "Proposed",
+      "choice": "Make the garage showdown the parody's last scene.",
+      "reason": "The abrupt ending pays off the premise that this confrontation is the biggest event in the whole series.",
+      "check": "Mark every later original payoff dropped, moved, or resolved before the cut.",
+      "source": "../../breaking-bad-alternate-universe.md"
+    },
+    {
+      "id": "garage-cast",
+      "type": "Casting",
+      "status": "Proposed",
+      "choice": "Pair Verne Troyer as Hank with Peter Dinklage as Walt.",
+      "reason": "This is the pairing proposed for the garage finale in the casting conversation.",
+      "check": "Keep Dr. Phil and Howie Mandel available for separate Hank variants. Track each variant's setup independently.",
+      "source": "../../breaking-bad-alternate-universe.md"
+    },
+    {
+      "id": "garage-gloves",
+      "type": "Comedy bit",
+      "status": "Alternative",
+      "choice": "Use the glove preparation bit in a Howie Mandel version.",
+      "reason": "The preparation gives this version its own reversal.",
+      "check": "Tag the bit to the Howie version before moving it into any script.",
+      "source": "../../breaking-bad-alternate-universe.md"
+    }
+  ]
+}

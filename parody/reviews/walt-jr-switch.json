@@ -1,0 +1,26 @@
+{
+  "id": "walt-jr-switch",
+  "title": "Walt Jr. changes actors",
+  "original": "walt-jr-pilot",
+  "script": "walt-jr-switch.fountain",
+  "decisions": [
+    {
+      "id": "walt-jr-casting",
+      "type": "Casting",
+      "status": "Proposed",
+      "choice": "Alternate Henry Cavill and Jason Momoa as the same character.",
+      "reason": "The switch makes casting itself the joke and preserves both collaborators' picks.",
+      "check": "Log the performer in each scene's production note. Keep Walt Jr.'s crutches and ongoing relationships consistent.",
+      "source": "../../breaking-bad-alternate-universe.md"
+    },
+    {
+      "id": "walt-jr-unnoticed",
+      "type": "Running gag",
+      "status": "Proposed",
+      "choice": "Set up one actor and introduce the other mid-task while everyone responds as if the exchange has continued normally.",
+      "reason": "Ordinary continuity gives the audience time to spot the swap.",
+      "check": "The kitchen demonstrates the setup and the hall the first switch. Later escalation and payoff are still open.",
+      "source": "../../breaking-bad-alternate-universe.md"
+    }
+  ]
+}
