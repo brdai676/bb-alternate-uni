@@ -509,8 +509,8 @@ function buildSessionMarkdown(writer, topic, epCodes, body) {
   const writers = (writer || 'Anonymous Writer').split(',').map(s => s.trim()).filter(Boolean);
   const eps = (epCodes || '').split(/[,\s]+/).map(s => s.trim().toUpperCase()).filter(s => /^S\d\dE\d\d$/.test(s));
   const wYaml = writers.map(w => `  - ${w}`).join('\n');
-  const eYaml = eps.length ? eps.map(e => `  - ${e}`).join('\n') : '  - S01E01';
-  return `---\ndate: ${date}\ntitle: ${topic || 'Writers Room Riff Session'}\nwriters:\n${wYaml}\nepisodes:\n${eYaml}\nstatus: raw\n---\n\n# ${date} · ${topic || 'Writers Room Riff Session'}\n\n**Writers in the room:** ${writers.join(', ')}\n**Episodes touched:** ${eps.length ? eps.map(e => '`' + e + '`').join(' · ') : '*(General / Lore)*'}\n\n## Raw Riffs & Ideas\n\n${body || '- *(Drop ideas here!)*'}\n\n## Keepers to Slot Elsewhere\n\n- [ ] Slot episode beats into \`episodes/\`\n- [ ] Update \`lore/\` or \`decisions/\` if needed\n`;
+  const eYaml = eps.length ? '\n' + eps.map(e => `  - ${e}`).join('\n') : ' []';
+  return `---\ndate: ${date}\ntitle: ${topic || 'Writers Room Riff Session'}\nwriters:\n${wYaml}\nepisodes:${eYaml}\nstatus: raw\n---\n\n# ${date} · ${topic || 'Writers Room Riff Session'}\n\n**Writers in the room:** ${writers.join(', ')}\n**Episodes touched:** ${eps.length ? eps.map(e => '`' + e + '`').join(' · ') : '*(General / Lore)*'}\n\n## Raw Riffs & Ideas\n\n${body || '- *(Drop ideas here!)*'}\n\n## Keepers to Slot Elsewhere\n\n- [ ] Slot episode beats into \`episodes/\`\n- [ ] Update \`lore/\` or \`decisions/\` if needed\n`;
 }
 
 function openQuickModal(prefill = {}) {
