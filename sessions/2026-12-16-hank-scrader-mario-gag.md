@@ -4,7 +4,7 @@ title: hank scrader mario gag
 writers:
   - ged
 episodes:
-  - S01E01
+  - all hank episodes
 status: raw
 ---
 
